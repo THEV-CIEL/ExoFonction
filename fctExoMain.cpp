@@ -32,7 +32,13 @@ int main(void) {
         printf("Resultat : %.2lf / %.2lf = %.2lf\n\n", num, den, resultat);
     }
 
-   
+    // 3. Test du calcul dichotomique
+    printf("Test du calcul dichotomique\n");
+    printf("Entrez la valeur maximale du jeu de devinette (ex: 100) : ");
+    scanf_s("%d", &maxJeu); // %d pour int (ou scanf_s("%d", &maxJeu))
+
+    nbCoupsMax = CalculerNbCoupsDichoto(maxJeu);
+    printf("Pour un jeu entre 1 et %d, il faut au maximum %d coups.\n", maxJeu, nbCoupsMax);
 
     return 0;
 }
@@ -53,8 +59,19 @@ double Diviser(double dividende, double diviseur) {
     return dividende / diviseur;
 }
 
+int CalculerNbCoupsDichoto(int maxNombre) {
+    if (maxNombre <= 0) {
+        return 0;
+    }
 
+    int coups = 0;
+    while (maxNombre > 0) {
+        maxNombre /= 2; // On divise par 2 à chaque étape
+        coups++;
+    }
 
+    return coups;
+}
 
 
 
